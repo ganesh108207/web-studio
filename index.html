@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Design &amp; Development</title>
+  <meta name="description" content="Websites designed for your industry. Pick a stream, choose pages, colours and style, and preview it live.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Jost:wght@400;500&family=Lato:wght@400;700&family=Nunito:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@600;700&family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/preview.css">
+  <link rel="stylesheet" href="css/premium.css">
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="logo-mark"></span><span data-brand></span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav id="menu">
+      <a href="#streams">Industries</a>
+      <a href="#customize">Customize</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-sm">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+      <p class="eyebrow">Website design &amp; development</p>
+      <h1>A website made for <em>your</em> kind of business</h1>
+      <p class="lead">Pick your industry, choose pages, colours and style, and see it take shape before we write a single line for you.</p>
+      <div class="hero-actions">
+        <a href="#streams" class="btn">Choose your industry</a>
+        <a href="#customize" class="btn btn-ghost">Try the customizer</a>
+      </div>
+      <ul class="hero-points">
+        <li><b id="streamCount"></b> industry themes</li>
+        <li>Mobile friendly</li>
+        <li>Your colours, your pages</li>
+        <li>Save your designs</li>
+      </ul>
+      </div>
+      <div class="stage">
+        <button type="button" class="showcase" id="showcase" aria-label="Customize the design shown">
+          <span class="mock-d" aria-hidden="true"><span id="mockDesktop"></span></span>
+          <span class="mock-p" aria-hidden="true"><span id="mockPhone"></span></span>
+          <span class="mock-label"><b id="mockLabel"></b>Tap to customize</span>
+        </button>
+        <div class="pills" id="pills" role="group" aria-label="Preview an industry"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" id="marquee"></div>
+
+  <section id="streams" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Industries</p>
+      <h2>Find your stream</h2>
+      <p class="muted">Each one has its own colours, fonts, pages and sections.</p>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Search: salon, school, real estate..." aria-label="Search industries">
+        <div class="chips" id="categoryChips"></div>
+      </div>
+      <div class="grid" id="streamGrid"></div>
+      <p class="empty" id="noResults" hidden>No match found. <a href="#contact">Tell us your business</a> and we will design a theme for it.</p>
+    </div>
+  </section>
+
+  <section id="customize" class="section section-alt">
+    <div class="wrap wide">
+      <p class="eyebrow">Customizer</p>
+      <h2>Design it your way</h2>
+      <p class="muted">Every change shows in the preview. Your choices are saved on this device.</p>
+
+      <div class="builder">
+        <div class="controls" id="controls">
+          <details open>
+            <summary>1. Industry</summary>
+            <select id="streamSelect" aria-label="Industry"></select>
+            <label class="field">Your business name
+              <input type="text" id="bizName" maxlength="40" placeholder="e.g. Sri Lakshmi Foods">
+            </label>
+          </details>
+          <details open>
+            <summary>2. Colours</summary>
+            <div id="palettes" class="palettes"></div>
+            <p class="hint">Or pick your own colours</p>
+            <div class="colors">
+              <label><input type="color" data-color="primary">Primary</label>
+              <label><input type="color" data-color="accent">Accent</label>
+              <label><input type="color" data-color="bg">Background</label>
+              <label><input type="color" data-color="text">Text</label>
+            </div>
+            <p class="warn" id="contrastWarn" hidden>Text may be hard to read on this background. Try a darker or lighter text colour.</p>
+          </details>
+          <details>
+            <summary>3. Pages <span class="count" id="pageCount"></span></summary>
+            <div class="chips" id="pageChips"></div>
+            <div class="add-row">
+              <input type="text" id="newPage" maxlength="30" placeholder="Add another page" aria-label="New page name">
+              <button type="button" class="btn btn-sm" id="addPage">Add</button>
+            </div>
+          </details>
+          <details>
+            <summary>4. Sections <span class="count" id="sectionCount"></span></summary>
+            <p class="hint">Tick to include. Use arrows to reorder.</p>
+            <ul id="sectionList" class="seclist"></ul>
+          </details>
+          <details>
+            <summary>5. Style &amp; design</summary>
+            <div class="opt" data-opt="font"><h4>Fonts</h4><div class="chips"></div></div>
+            <div class="opt" data-opt="hero"><h4>Top banner layout</h4><div class="chips"></div></div>
+            <div class="opt" data-opt="cards"><h4>Card style</h4><div class="chips"></div></div>
+            <div class="opt" data-opt="radius"><h4>Corners</h4><div class="chips"></div></div>
+            <div class="opt" data-opt="buttons"><h4>Buttons</h4><div class="chips"></div></div>
+          </details>
+          <details>
+            <summary>6. Features <span class="count" id="featureCount"></span></summary>
+            <div class="chips" id="featureChips"></div>
+          </details>
+          <details id="savedBox">
+            <summary>7. My saved designs <span class="count" id="savedCount"></span></summary>
+            <div class="save-row">
+              <input type="text" id="saveName" maxlength="40" placeholder="Name this design" aria-label="Design name">
+              <button type="button" class="btn btn-sm" id="saveBtn">Save</button>
+            </div>
+            <ul class="saved-list" id="savedList"></ul>
+            <div class="file-row">
+              <button type="button" class="btn btn-sm btn-ghost" id="pdfBtn">Save as PDF</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="exportBtn">Download file</button>
+              <label class="btn btn-sm btn-ghost">Open file<input type="file" id="importFile" accept=".json,application/json"></label>
+            </div>
+            <p class="hint">Saved designs stay in this browser. Download a file to keep a copy or move it to another device.</p>
+          </details>
+          <p class="estimate" id="estimate" hidden></p>
+          <div class="controls-end">
+            <a href="#contact" class="btn">Send this design</a>
+            <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-bar">
+            <div class="seg" id="deviceToggle">
+              <button type="button" data-device="desktop" class="on">Desktop</button>
+              <button type="button" data-device="mobile">Mobile</button>
+            </div>
+            <span class="demo-slot" id="demoSlot"></span>
+            <button type="button" class="btn btn-sm" id="quickSave">Save design</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="shareBtn">Copy design link</button>
+          </div>
+          <div class="frame" id="frame">
+            <div class="chrome"><i></i><i></i><i></i><span id="fakeUrl"></span></div>
+            <div class="pv-scroll" id="preview" tabindex="0" aria-label="Website preview"></div>
+          </div>
+          <p class="hint">Preview uses sample content. Your real text and photos go in the final website.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2>From idea to live website</h2>
+      <ol class="steps">
+        <li><h3>Choose</h3><p>Pick your industry and set colours, pages and style.</p></li>
+        <li><h3>Discuss</h3><p>We go through your design and send a clear quote and timeline.</p></li>
+        <li><h3>Build</h3><p>We build with your content and share a preview for your changes.</p></li>
+        <li><h3>Launch</h3><p>Domain, hosting and go-live, followed by support.</p></li>
+      </ol>
+      <div class="services">
+        <div><h3>Business websites</h3><p>Fast, mobile-friendly sites that bring enquiries.</p></div>
+        <div><h3>Online stores</h3><p>Catalogue, cart, payments and order management.</p></div>
+        <div><h3>Booking &amp; portals</h3><p>Appointments, admissions, logins and dashboards.</p></div>
+        <div><h3>Care &amp; updates</h3><p>Content changes, backups and SEO basics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section-alt">
+    <div class="wrap narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <details><summary>My business is not in the list. Can you still build it?</summary><p>Yes. Choose the closest stream or tell us about your business in the form below.</p></details>
+      <details><summary>Can I use my own colours and logo?</summary><p>Yes. Pick custom colours in the customizer and share your logo with us.</p></details>
+      <details><summary>How much does a website cost?</summary><p id="priceAnswer">It depends on pages and features. Send your design and we reply with a quote.</p></details>
+      <details><summary>Will it work on phones?</summary><p>Yes, every design is built for phones, tablets and desktops.</p></details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Ready to see your business online?</h2>
+        <p>Design it in a few minutes and send it to us. We take it from there.</p>
+        <a href="#customize" class="btn">Start designing</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Get a quote</p>
+        <h2>Send us your design</h2>
+        <p class="muted">Your selections are attached automatically.</p>
+        <pre id="summary" class="summary"></pre>
+      </div>
+      <form id="quoteForm">
+        <label class="field">Your name<input name="name" required></label>
+        <label class="field">Phone<input name="phone" type="tel" required></label>
+        <label class="field">Message (optional)<textarea name="message" rows="4"></textarea></label>
+        <button type="submit" class="btn" data-via="whatsapp">Send on WhatsApp</button>
+        <button type="submit" class="btn btn-ghost" data-via="email">Send by email</button>
+        <button type="submit" class="btn btn-ghost" data-via="copy">Copy details</button>
+        <p class="status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; <span id="year"></span> <span data-brand></span></span>
+    <span id="footContact"></span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/preview.js"></script>
+<div id="toast" role="status"></div>
+<script src="js/app.js"></script>
+<script src="js/saved.js"></script>
+<script src="js/effects.js"></script>
+</body>
+</html>
