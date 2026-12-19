@@ -265,4 +265,5 @@
   /* light colour sets come first, so every industry starts clean; dark ones remain selectable */
   const light = p => parseInt(p.bg.slice(1, 3), 16) > 128;
   window.STREAMS.forEach(s => s.palettes.sort((a, b) => light(b) - light(a)));
+  window.STREAMS.forEach(s => { s.demo = `demos/${s.id}/index.html`; });
 })();
